@@ -13,15 +13,6 @@
   color: var(--text);
 }
 
-.dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ember);
-  box-shadow: var(--live-glow);
-}
-
 .action {
   display: flex;
   flex-wrap: wrap;
