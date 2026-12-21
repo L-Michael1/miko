@@ -1,16 +1,12 @@
 import { type Session } from "next-auth";
 import { SessionProvider } from "next-auth/react";
 import { type AppType } from "next/app";
-import { ThemeProvider } from "next-themes";
-import NextNProgress from "nextjs-progressbar";
 
+import AppShell from "~/components/AppShell";
+import { fontVariables } from "~/styles/fonts";
 import { api } from "~/utils/api";
 
-import { Inter } from "next/font/google";
 import "~/styles/globals.css";
-
-// Variable font
-const inter = Inter({ subsets: ["latin"] });
 
 const MyApp: AppType<{ session: Session | null }> = ({
   Component,
@@ -18,15 +14,11 @@ const MyApp: AppType<{ session: Session | null }> = ({
 }) => {
   return (
     <SessionProvider session={session}>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-        <NextNProgress
-          color={"#a1a1aa"}
-          options={{ showSpinner: false, easing: "ease" }}
-        />
-        <main className={inter.className}>
+      <div className={fontVariables}>
+        <AppShell>
           <Component {...pageProps} />
-        </main>
-      </ThemeProvider>
+        </AppShell>
+      </div>
     </SessionProvider>
   );
 };

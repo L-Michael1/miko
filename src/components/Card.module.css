@@ -1,0 +1,13 @@
+.card {
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: left;
+  transition: background-color var(--dur-grade) ease;
+}
+
+.body {
+  padding: 22px 22px 20px;
+}

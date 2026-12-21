@@ -1,0 +1,73 @@
+/* A word entering takes 220 ms, a word leaving 160 ms. A transition runs on
+   the destination rule's duration, so each word's --dur is set by the state
+   it is heading into. The line's slide follows the same rule. */
+.root {
+  display: inline-block;
+  cursor: default;
+}
+
+.shift {
+  --dur: 160ms;
+  display: inline-block;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.cell {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.from,
+.to {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    filter var(--dur) var(--ease-out);
+}
+
+.from {
+  --dur: 220ms;
+}
+
+.to {
+  --dur: 160ms;
+  opacity: 0;
+  transform: translateY(35%);
+  filter: blur(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .shift {
+    --dur: 220ms;
+    transform: translateX(var(--centre-shift, 0px));
+  }
+
+  .root:hover .from {
+    --dur: 160ms;
+    opacity: 0;
+    transform: translateY(-35%);
+    filter: blur(3px);
+  }
+
+  .root:hover .to {
+    --dur: 220ms;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shift {
+    transition: none;
+  }
+
+  .root .from,
+  .root .to,
+  .root:hover .from,
+  .root:hover .to {
+    transform: none;
+    filter: none;
+  }
+}

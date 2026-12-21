@@ -1,0 +1,15 @@
+.rows {
+  margin-bottom: 18px;
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .action > a {
+    flex: 1 1 100%;
+  }
+}

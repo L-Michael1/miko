@@ -1,0 +1,17 @@
+.kicker {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .kicker {
+    margin-top: 20px;
+  }
+}
+
+.groups {
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}

@@ -1,0 +1,25 @@
+.wrap {
+  --headline-size: min(60px, calc((min(100vw, 720px) - 32px) / 10.4));
+  width: 100%;
+}
+
+.headline {
+  margin: 28px 0 24px;
+  font-size: var(--headline-size);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-shadow: var(--halation);
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0 0.2em;
+  margin: -0.14em 0 -0.2em;
+}
+
+.line {
+  display: block;
+}

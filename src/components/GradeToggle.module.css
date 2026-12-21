@@ -1,0 +1,48 @@
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.toggle:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+}
+
+.icon {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease;
+}
+
+.sun,
+:global(:root[data-theme="day"]) .moon {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+:global(:root[data-theme="day"]) .sun {
+  opacity: 1;
+  filter: none;
+}

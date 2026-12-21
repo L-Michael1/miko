@@ -1,0 +1,7 @@
+.label {
+  margin: 0 0 6px;
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}

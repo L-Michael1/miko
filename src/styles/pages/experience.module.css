@@ -1,0 +1,94 @@
+.kicker {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .kicker {
+    margin-top: 20px;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  margin: 32px 0 0;
+  padding: 4px 22px;
+  border-radius: 24px;
+  background: var(--surface);
+  list-style: none;
+  text-align: left;
+  transition: background-color var(--dur-grade) ease;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mark company tenure"
+    ". title .";
+  column-gap: 14px;
+  padding: 18px 0;
+}
+
+.role + .role {
+  border-top: 1px solid var(--line);
+}
+
+.mark {
+  grid-area: mark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+}
+
+.ring {
+  width: 8px;
+  height: 8px;
+  border: 1.4px solid var(--text-faint);
+  border-radius: 50%;
+}
+
+.company {
+  grid-area: company;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.title {
+  grid-area: title;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tenure {
+  grid-area: tenure;
+  margin: 0;
+  font: 400 12px/24px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--text-faint);
+}
+
+@media (max-width: 480px) {
+  .role {
+    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-areas:
+      "mark company"
+      ". title"
+      ". tenure";
+  }
+
+  .tenure {
+    margin-top: 4px;
+    line-height: 1.5;
+    text-align: left;
+  }
+}

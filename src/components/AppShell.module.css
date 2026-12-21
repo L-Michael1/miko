@@ -1,0 +1,60 @@
+.shell {
+  position: relative;
+  display: flow-root;
+  min-height: 100vh;
+}
+
+.wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(980px, 120vh);
+  background: var(--wash);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.route {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--text-faint);
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 64px;
+  }
+}
