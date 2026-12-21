@@ -1,0 +1,63 @@
+.lead {
+  max-width: 500px;
+  margin: 28px 0 48px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* Each word is its own box so it can blur in; kept inline-block after the
+   intro too, so the paragraph never reflows when the intro ends. */
+.word {
+  display: inline-block;
+}
+
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.22em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.chip {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chipIcon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  border-radius: 0.26em;
+  vertical-align: -0.14em;
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .chip:hover .chipIcon {
+    transform: scale(1.2) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip:hover .chipIcon {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .lead {
+    font-size: 18px;
+  }
+}
