@@ -1,0 +1,19 @@
+.logo {
+  display: block;
+  height: auto;
+  overflow: visible;
+  color: var(--text);
+}
+
+.logo path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo circle {
+  fill: var(--ember);
+  filter: var(--logo-dot-glow);
+}
