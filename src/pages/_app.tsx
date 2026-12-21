@@ -4,6 +4,7 @@ import { type AppType } from "next/app";
 import { ThemeProvider } from "next-themes";
 import NextNProgress from "nextjs-progressbar";
 
+import AppShell from "~/components/AppShell";
 import { api } from "~/utils/api";
 
 import { fontVariables } from "~/styles/fonts";
@@ -21,7 +22,9 @@ const MyApp: AppType<{ session: Session | null }> = ({
           options={{ showSpinner: false, easing: "ease" }}
         />
         <div className={fontVariables}>
-          <Component {...pageProps} />
+          <AppShell>
+            <Component {...pageProps} />
+          </AppShell>
         </div>
       </ThemeProvider>
     </SessionProvider>
