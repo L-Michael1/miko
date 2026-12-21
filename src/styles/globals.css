@@ -274,6 +274,12 @@ body::after {
     transform: translateY(8px);
   }
 }
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
 @keyframes wiggle {
   25% {
     transform: rotate(-14deg);
@@ -340,6 +346,11 @@ body::after {
   animation: enter var(--dur-pop) var(--ease-out) both;
 }
 
+/* Status message after an action. */
+[data-pop] {
+  animation: pop var(--dur-pop) var(--ease-out) both;
+}
+
 [data-shimmer]::after {
   animation: shimmer 3.2s ease-in-out 2.4s infinite;
 }
@@ -370,7 +381,8 @@ body::after {
     animation-delay: 0ms;
   }
 
-  [data-enter] {
+  [data-enter],
+  [data-pop] {
     animation-name: fade;
   }
 

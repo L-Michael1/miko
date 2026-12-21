@@ -1,0 +1,68 @@
+.email {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--input);
+  color: var(--text);
+  font-size: 17px;
+  text-align: left;
+  cursor: copy;
+  transition:
+    border-color var(--dur-hover) ease,
+    background-color var(--dur-grade) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.email:active {
+  transform: scale(var(--press-scale));
+}
+
+.email:focus-visible {
+  outline: none;
+  border-color: var(--text-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .email:hover {
+    border-color: var(--line);
+  }
+}
+
+/* Selectable, so the address can be copied by hand if the clipboard fails. */
+.address {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.hint {
+  flex: none;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Sits on its own line below the whole action row; the negative margin
+   cancels the row gap while it is empty. */
+.status {
+  order: 1;
+  flex-basis: 100%;
+  margin-top: -10px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
+
+.message {
+  display: block;
+  padding-top: 10px;
+}
