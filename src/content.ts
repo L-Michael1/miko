@@ -137,6 +137,63 @@ export const interests: readonly {
   { name: "Reading", detail: "Not stopping soon", icon: "reading" },
 ];
 
+export type YearMonth = { year: number; month?: number };
+
+export type Role = {
+  company: string;
+  title: string;
+  start: YearMonth;
+  end: YearMonth | "present";
+};
+
+export const roles: readonly Role[] = [
+  {
+    company: "Sun Life",
+    title: "Cloud Engineer",
+    start: { year: 2026, month: 11 },
+    end: "present",
+  },
+  {
+    company: "Brock Solutions",
+    title: "Deployment Engineer",
+    start: { year: 2025, month: 11 },
+    end: { year: 2026 },
+  },
+  {
+    company: "Tulip",
+    title: "Backend Software Engineer",
+    start: { year: 2021, month: 9 },
+    end: { year: 2021, month: 12 },
+  },
+];
+
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+function formatYearMonth({ year, month }: YearMonth): string {
+  return month ? `${MONTHS[month - 1]} ${year}` : String(year);
+}
+
+export function formatTenure(
+  start: YearMonth,
+  end: YearMonth | "present",
+): string {
+  const until = end === "present" ? "Present" : formatYearMonth(end);
+  return `${formatYearMonth(start)} – ${until}`;
+}
+
 export const projectsPage = {
   title: "miko / projects",
   description:
