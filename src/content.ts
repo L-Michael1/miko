@@ -133,6 +133,7 @@ export const interests: readonly {
 }[] = [
   { name: "Lifting", detail: "Chasing PRs", icon: "lifting" },
   { name: "Hoops", detail: "Basketball & volleyball", icon: "hoops" },
+  { name: "Film", detail: "Curious about it", icon: "film" },
   { name: "Reading", detail: "Not stopping soon", icon: "reading" },
 ];
 
