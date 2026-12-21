@@ -13,7 +13,7 @@ export default function Scene({ object, tag, caption, note }: Props) {
     <figure className={styles.scene}>
       <div className={`${styles.layer} ${styles.night}`} aria-hidden="true" />
       <div className={`${styles.layer} ${styles.day}`} aria-hidden="true" />
-      <div className={styles.object} data-parallax="">
+      <div className={styles.object}>
         <Image
           className={styles.objectImage}
           data-intro="settle"
