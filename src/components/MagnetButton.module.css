@@ -1,0 +1,60 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Clips the shimmer in Safari, which ignores overflow with transforms. */
+  clip-path: inset(0 round 10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  /* The magnet moves the button itself; a long transition lets it retarget
+     smoothly, like a spring. */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition:
+    background-color var(--dur-hover) ease,
+    transform 400ms var(--ease-out);
+}
+
+.button:active {
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--press-scale));
+  transition-duration: var(--dur-hover), var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--button-hover);
+  }
+}
+
+/* The light sweep; its animation lives in globals.css under [data-shimmer]. */
+.button::after {
+  content: "";
+  position: absolute;
+  inset: -50% auto -50% 0;
+  width: 45%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-160%) skewX(-12deg);
+  mix-blend-mode: overlay;
+}
+
+:global(:root[data-theme="day"]) .button::after {
+  mix-blend-mode: normal;
+  opacity: 0.35;
+}
