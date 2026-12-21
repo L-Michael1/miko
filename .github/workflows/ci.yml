@@ -6,18 +6,6 @@ jobs:
   # Job name
   build-test:
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql
-        env:
-          MYSQL_DATABASE: test_db
-          MYSQL_USER: user
-          MYSQL_PASSWORD: password
-          MYSQL_ROOT_PASSWORD: rootpassword
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
-        ports:
-          - 3306:3306
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,19 +13,10 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "18.x"
-
-      - name: Setup environment variables
-        run: cp .env.test .env
+          node-version: "22.x"
 
       - name: Install dependencies
         run: npm install
-
-      - name: Push schema to database
-        run: npm run db:push
-
-      # - name: Seed database with test data
-      #   run: npm run seed
 
       - name: Build application
         run: npm run build
@@ -54,13 +33,10 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "18.x"
+          node-version: "22.x"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run linter
-        run: |
-          npm run lint
-        env:
-          SKIP_ENV_VALIDATION: true
+        run: npm run lint
