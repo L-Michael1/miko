@@ -10,6 +10,15 @@ function canMagnet() {
   );
 }
 
+function restingCentre(el: HTMLElement) {
+  const rect = el.getBoundingClientRect();
+  const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
+  return {
+    x: rect.left - m41 + rect.width / 2,
+    y: rect.top - m42 + rect.height / 2,
+  };
+}
+
 function setOffset(el: HTMLElement, x: number, y: number) {
   el.style.setProperty("--mx", `${x}px`);
   el.style.setProperty("--my", `${y}px`);
@@ -25,11 +34,12 @@ export default function MagnetButton({
   const onPointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
     if (event.pointerType !== "mouse" || !canMagnet()) return;
     const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
-    const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
-    const dx = event.clientX - (rect.left - m41 + rect.width / 2);
-    const dy = event.clientY - (rect.top - m42 + rect.height / 2);
-    setOffset(el, dx * PULL.x, dy * PULL.y);
+    const centre = restingCentre(el);
+    setOffset(
+      el,
+      (event.clientX - centre.x) * PULL.x,
+      (event.clientY - centre.y) * PULL.y,
+    );
   };
 
   return (
