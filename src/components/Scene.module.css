@@ -1,5 +1,3 @@
-/* A 16:9 "video still" drawn in CSS: the studio at night, a golden-hour
-   window by day. Both layers stay mounted and cross-fade on a grade change. */
 .scene {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -57,7 +55,6 @@
   opacity: 1;
 }
 
-/* Lens vignette over the picture, under the overlays. */
 .lens {
   background: radial-gradient(
     90% 80% at 50% 45%,
@@ -66,8 +63,6 @@
   );
 }
 
-/* The lit object. The wrapper carries the scroll parallax (transform), the
-   image the intro settle (scale), so the two never fight. */
 .object {
   position: absolute;
   left: 50%;

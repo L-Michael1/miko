@@ -27,7 +27,6 @@
   }
 }
 
-/* Both icons are always rendered; the grade on <html> picks one. */
 .icon {
   grid-area: 1 / 1;
   width: 18px;

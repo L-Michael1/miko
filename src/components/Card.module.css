@@ -1,5 +1,3 @@
-/* Media on top, then the body. No shadow and no border: depth comes from the
-   wash, the grain and the surface step. */
 .card {
   width: 100%;
   max-width: 480px;

@@ -39,7 +39,6 @@
   }
 }
 
-/* Under 640 px they shrink to 36 px and stay on one row. */
 @media (max-width: 640px) {
   .socials {
     flex-wrap: nowrap;

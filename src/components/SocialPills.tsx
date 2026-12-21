@@ -3,7 +3,6 @@ import { cssVars } from "~/lib/style";
 import { icons } from "./icons";
 import styles from "./SocialPills.module.css";
 
-/** Pill entrance delays from the intro table, overlapping the headline settle. */
 const PILL_DELAYS = [520, 580, 630];
 
 export default function SocialPills() {

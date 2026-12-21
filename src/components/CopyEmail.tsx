@@ -4,11 +4,6 @@ import styles from "./CopyEmail.module.css";
 
 type Result = { ok: boolean; attempt: number };
 
-/**
- * The email address as a field-like button: a click copies it and says so in
- * a polite live region. Render inside a wrapping flex row; the status message
- * drops onto its own line below the row.
- */
 export default function CopyEmail() {
   const [result, setResult] = useState<Result | null>(null);
 
@@ -34,7 +29,6 @@ export default function CopyEmail() {
       </button>
       <p className={styles.status} role="status" aria-live="polite">
         {result && (
-          // Keyed by attempt so the message pops in again on every click.
           <span key={result.attempt} className={styles.message} data-pop="">
             {result.ok ? home.now.copied : home.now.copyFailed}
           </span>

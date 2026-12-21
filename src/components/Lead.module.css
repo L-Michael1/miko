@@ -7,8 +7,6 @@
   text-wrap: pretty;
 }
 
-/* Each word is its own box so it can blur in; kept inline-block after the
-   intro too, so the paragraph never reflows when the intro ends. */
 .word {
   display: inline-block;
 }

@@ -1,11 +1,9 @@
 .shell {
   position: relative;
-  /* Stops the nav's top margin collapsing through, so the wash starts at 0. */
   display: flow-root;
   min-height: 100vh;
 }
 
-/* The wall wash: light on the back wall. It scrolls away with the hero. */
 .wash {
   position: absolute;
   inset: 0 0 auto;

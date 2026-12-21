@@ -3,7 +3,6 @@ import styles from "./Logo.module.css";
 
 export const LOGO_PATH = "M6 34V18a8 8 0 0 1 16 0v16M22 18a8 8 0 0 1 16 0v16";
 
-/** The miko mark: a monoline m and an ember dot that glows like a lit LED. */
 export default function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg

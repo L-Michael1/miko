@@ -17,8 +17,6 @@
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  /* The magnet moves the button itself; a long transition lets it retarget
-     smoothly, like a spring. */
   transform: translate(var(--mx, 0px), var(--my, 0px));
   transition:
     background-color var(--dur-hover) ease,
@@ -36,7 +34,6 @@
   }
 }
 
-/* The light sweep; its animation lives in globals.css under [data-shimmer]. */
 .button::after {
   content: "";
   position: absolute;

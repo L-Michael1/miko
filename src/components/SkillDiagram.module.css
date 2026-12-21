@@ -1,5 +1,3 @@
-/* Overlay card and dashed connectors: a row of icon tiles whose dashed
-   lines fan into one card. */
 .group {
   --cell: 72px;
   width: 100%;
@@ -46,7 +44,6 @@
   white-space: nowrap;
 }
 
-/* Same width as the tile row, so x in percent lands on each tile centre. */
 .connectors {
   display: block;
   width: min(100%, calc(var(--n) * var(--cell)));

@@ -14,11 +14,6 @@ export const themeColors: Record<Grade, string> = {
 
 const LOCALHOST = /^(localhost|127\.0\.0\.1)$/;
 
-/**
- * Runs in <head> before first paint: picks the grade from the visitor's clock,
- * lets a session override win, and on localhost lets ?grade=day|night win for
- * testing. Then it starts the intro. Keep it in step with readOverride below.
- */
 export const gradeScript = `(function () {
   var d = document.documentElement;
   var h = new Date().getHours();
@@ -44,7 +39,6 @@ function isGrade(value: unknown): value is Grade {
   return value === "day" || value === "night";
 }
 
-/** The grade the visitor picked for this session, or null to follow the clock. */
 export function readOverride(): Grade | null {
   if (LOCALHOST.test(location.hostname)) {
     const q = new URLSearchParams(location.search).get("grade");
@@ -61,9 +55,7 @@ export function readOverride(): Grade | null {
 export function saveOverride(grade: Grade) {
   try {
     sessionStorage.setItem(GRADE_STORAGE_KEY, grade);
-  } catch {
-    // Storage can be blocked; the toggle still works for this page view.
-  }
+  } catch {}
 }
 
 export function currentGrade(): Grade {

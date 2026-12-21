@@ -5,11 +5,6 @@ import { cssVars } from "~/lib/style";
 import styles from "./AppShell.module.css";
 import Nav from "./Nav";
 
-/**
- * Rendered once in _app so the chrome persists across routes: the wall wash,
- * the floating nav, then the page column and the footer. The intro plays on the first load only;
- * a client-side navigation instead fades the new page up as one block.
- */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { events, pathname } = useRouter();
   const navigated = useRef(false);

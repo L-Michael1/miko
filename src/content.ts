@@ -30,22 +30,17 @@ import {
 import { TbBrandNextjs, TbBrandTypescript } from "react-icons/tb";
 import type { IconName } from "~/components/icons";
 
-// ---------- grade ----------
-
 export type Grade = "day" | "night";
-export const DAY_START_HOUR = 5; // 05:00 local is day
-export const NIGHT_START_HOUR = 17; // 17:00 local is night
+export const DAY_START_HOUR = 5;
+export const NIGHT_START_HOUR = 17;
 
-/** Day runs from DAY_START_HOUR up to (not including) NIGHT_START_HOUR. */
 export function gradeForHour(hour: number): Grade {
   return hour >= DAY_START_HOUR && hour < NIGHT_START_HOUR ? "day" : "night";
 }
 
-// ---------- copy ----------
-
 export type Segment =
   | { kind: "text"; text: string }
-  | { kind: "accent"; text: string } // Instrument Serif italic
+  | { kind: "accent"; text: string }
   | { kind: "chip"; label: string; href: string; iconSrc: string };
 
 export const profile = {
@@ -133,8 +128,6 @@ export const interests: readonly {
   { name: "Reading", detail: "Not stopping soon", icon: "reading" },
 ];
 
-// ---------- projects ----------
-
 export const projectsPage = {
   title: "miko / projects",
   description:
@@ -159,7 +152,6 @@ export const featuredProject: {
   logoSrc: "/prpals-logo.png",
 };
 
-/** Intrinsic size of featuredProject.logoSrc. */
 export const featuredLogoSize = { width: 512, height: 529 } as const;
 
 export const projects: readonly {
@@ -213,8 +205,6 @@ export const projects: readonly {
   },
 ];
 
-// ---------- skills ----------
-
 export const skillsPage = {
   title: "miko / skills",
   description:
@@ -223,7 +213,7 @@ export const skillsPage = {
   headline: ["Tools I reach", "for when I’m", "building things."],
 } as const;
 
-export type Skill = { name: string; short: string; icon: IconType }; // react-icons brand glyph
+export type Skill = { name: string; short: string; icon: IconType };
 
 export const skillGroups: readonly {
   id: "languages" | "frameworks" | "tooling";

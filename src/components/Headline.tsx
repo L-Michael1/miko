@@ -2,16 +2,13 @@ import { cssVars } from "~/lib/style";
 import Scramble from "./Scramble";
 import styles from "./Headline.module.css";
 
-/** Line rise delays from the intro table: the gaps shrink as lines overlap. */
 const LINE_DELAYS = [120, 230, 320];
 
 type Props = {
   lines: readonly string[];
-  /** A word in the headline that scrambles into another on hover. */
   scramble?: { word: string; to: string };
 };
 
-/** The display headline: three lines, each rising out of its own mask. */
 export default function Headline({ lines, scramble }: Props) {
   return (
     <div className={styles.wrap}>

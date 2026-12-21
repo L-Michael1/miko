@@ -4,7 +4,6 @@ import styles from "./SkillDiagram.module.css";
 
 type Props = { id: string; title: string; skills: readonly Skill[] };
 
-/** One skill group: tiles on top, dashed connectors fanning into a card. */
 export default function SkillDiagram({ id, title, skills }: Props) {
   const n = skills.length;
   const titleId = `${id}-title`;

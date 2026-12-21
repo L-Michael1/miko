@@ -3,15 +3,11 @@ import styles from "./Scene.module.css";
 
 type Props = {
   object: { src: string; alt: string; width: number; height: number };
-  /** Red lower-third tag, top left. */
   tag?: string;
-  /** Glass caption, bottom left. */
   caption?: string;
-  /** Handwritten note, right; the last item is underlined. */
   note?: readonly string[];
 };
 
-/** A media slot without footage: a lit 16:9 scene with one glowing object. */
 export default function Scene({ object, tag, caption, note }: Props) {
   return (
     <figure className={styles.scene}>

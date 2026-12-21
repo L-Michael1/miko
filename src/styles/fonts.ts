@@ -1,8 +1,6 @@
 import { GeistMono } from "geist/font/mono";
 import { Caveat, Inter, Instrument_Serif } from "next/font/google";
 
-// Next 14.0.1's Google font data predates Inter's opsz axis, so only the
-// weight axis is available here.
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -24,10 +22,6 @@ const hand = Caveat({
   variable: "--font-hand",
 });
 
-/**
- * Put on one wrapper in _app. It defines --font-sans, --font-serif and
- * --font-hand; globals.css maps Geist's --font-geist-mono to --font-mono.
- */
 export const fontVariables = [
   sans.variable,
   serif.variable,

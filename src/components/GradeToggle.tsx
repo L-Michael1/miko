@@ -17,12 +17,7 @@ const labels: Record<Grade, string> = {
   day: "Switch to night grade",
 };
 
-/**
- * Flips between the night and day grades for this session. Without an
- * override, the clock keeps choosing, re-checked every minute.
- */
 export default function GradeToggle() {
-  // Unknown until mount: the grade is set on <html> before React runs.
   const [grade, setGrade] = useState<Grade | null>(null);
 
   useEffect(() => {

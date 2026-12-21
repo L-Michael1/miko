@@ -3,7 +3,6 @@
   width: 100%;
 }
 
-/* Display: always three lines, lit by halation. */
 .headline {
   margin: 28px 0 24px;
   font-size: var(--headline-size);
@@ -14,7 +13,6 @@
   text-shadow: var(--halation);
 }
 
-/* Padded so descenders and the glow aren't clipped while a line rises. */
 .mask {
   display: block;
   overflow: hidden;

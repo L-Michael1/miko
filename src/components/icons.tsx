@@ -3,7 +3,6 @@ import { LOGO_PATH } from "./Logo";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-/** A 16 px monoline glyph: stroke in currentColor, width 1.4, round caps. */
 function monoline(children: ReactNode) {
   return function MonolineIcon(props: IconProps) {
     return (
@@ -23,7 +22,6 @@ function monoline(children: ReactNode) {
   };
 }
 
-/** A 24 px filled brand glyph. */
 function glyph(d: string) {
   return function GlyphIcon(props: IconProps) {
     return (
@@ -39,10 +37,6 @@ function glyph(d: string) {
   };
 }
 
-/**
- * Every icon the site draws by name. Content refers to these by key, so adding
- * an icon is one entry here and never a switch somewhere else.
- */
 export const icons = {
   lifting: monoline(<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7" />),
   hoops: monoline(

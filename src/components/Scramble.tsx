@@ -10,11 +10,6 @@ function canScramble() {
   );
 }
 
-/**
- * A word that scrambles into another on hover and back on leave: settled
- * letters resolve left to right while the rest cycle through random lowercase
- * letters. Text is written straight to the node, so React never re-renders.
- */
 export default function Scramble({ from, to }: { from: string; to: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const frame = useRef(0);

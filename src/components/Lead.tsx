@@ -5,10 +5,6 @@ import { revealDelays } from "~/lib/motion";
 import { cssVars } from "~/lib/style";
 import styles from "./Lead.module.css";
 
-/**
- * The lead paragraph: muted text with serif accents and inline product chips.
- * Words blur in one by one during the intro, on eased delays.
- */
 export default function Lead({ segments }: { segments: readonly Segment[] }) {
   const words = toWords(segments);
   const delays = revealDelays(words.length);
@@ -31,10 +27,6 @@ export default function Lead({ segments }: { segments: readonly Segment[] }) {
   );
 }
 
-/**
- * Splits segments into words. Pieces with no whitespace between them stay one
- * word, so punctuation never wraps away from the chip or accent before it.
- */
 function toWords(segments: readonly Segment[]): ReactNode[][] {
   const words: ReactNode[][] = [];
   let joined = false;

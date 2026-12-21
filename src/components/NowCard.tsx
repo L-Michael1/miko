@@ -8,7 +8,6 @@ import styles from "./NowCard.module.css";
 
 const TITLE_ID = "now-title";
 
-/** What Michael is building and into right now, with a contact action row. */
 export default function NowCard({ action }: { action: ReactNode }) {
   const { now } = home;
   return (

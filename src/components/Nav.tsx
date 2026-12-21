@@ -6,7 +6,6 @@ import GradeToggle from "./GradeToggle";
 import Logo from "./Logo";
 import styles from "./Nav.module.css";
 
-/** The floating pill nav: the logo mark, the page links and the grade toggle. */
 export default function Nav() {
   const { pathname } = useRouter();
   const active = navLinks.findIndex((link) => link.href === pathname);

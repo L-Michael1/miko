@@ -34,7 +34,6 @@
   }
 }
 
-/* Selectable, so the address can be copied by hand if the clipboard fails. */
 .address {
   min-width: 0;
   overflow: hidden;
@@ -51,8 +50,6 @@
   color: var(--text-faint);
 }
 
-/* Sits on its own line below the whole action row; the negative margin
-   cancels the row gap while it is empty. */
 .status {
   order: 1;
   flex-basis: 100%;

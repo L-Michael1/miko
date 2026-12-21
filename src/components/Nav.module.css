@@ -1,4 +1,3 @@
-/* A zero-height sticky rail, so the floating pill takes no room in the page. */
 .bar {
   position: sticky;
   top: 16px;
@@ -44,7 +43,6 @@
   grid-auto-columns: 1fr;
 }
 
-/* Slides between links; never animates the links themselves. */
 .indicator {
   position: absolute;
   inset: 0 auto 0 0;

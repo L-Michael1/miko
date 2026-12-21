@@ -5,7 +5,6 @@ type Props = {
   media: ReactNode;
   children: ReactNode;
   labelledBy?: string;
-  /** Rises in as one block during the intro; its contents don't stagger. */
   intro?: boolean;
 };
 
