@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { featuredLogoSize, featuredProject, home, interests } from "~/content";
 import Card from "./Card";
 import Label from "./Label";
-import LiveDot from "./LiveDot";
+import Status from "./Status";
 import RowList from "./RowList";
 import Scene from "./Scene";
 import styles from "./NowCard.module.css";
@@ -40,10 +40,7 @@ export default function NowCard({ action }: { action: ReactNode }) {
           detail: interest.detail,
         }))}
       />
-      <p className={styles.status}>
-        <LiveDot />
-        {now.status}
-      </p>
+      <Status>{now.status}</Status>
       <div className={styles.action}>{action}</div>
     </Card>
   );
