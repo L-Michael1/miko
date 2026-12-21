@@ -16,19 +16,27 @@ import {
 } from "react-icons/bi";
 import { BsFiletypeSql } from "react-icons/bs";
 import {
+  SiAnsible,
   SiCircleci,
   SiClaude,
   SiCplusplus,
   SiExpo,
   SiExpress,
+  SiGooglecloud,
   SiGrafana,
   SiJira,
+  SiKubernetes,
   SiPrisma,
   SiTrpc,
   SiVercel,
   SiVitest,
 } from "react-icons/si";
-import { TbBrandNextjs, TbBrandTypescript } from "react-icons/tb";
+import {
+  TbBrandAws,
+  TbBrandNextjs,
+  TbBrandTypescript,
+  TbServer2,
+} from "react-icons/tb";
 import type { IconName } from "~/components/icons";
 
 export type Grade = "day" | "night";
@@ -209,7 +217,7 @@ export const projects: readonly {
 export const skillsPage = {
   title: "miko / skills",
   description:
-    "The languages, frameworks and tooling Michael Lam reaches for when building things.",
+    "The languages, frameworks, tooling and cloud platforms Michael Lam reaches for when building things.",
   label: "Skills",
   headline: ["Tools I reach", "for when I’m", "building things."],
 } as const;
@@ -217,7 +225,7 @@ export const skillsPage = {
 export type Skill = { name: string; short: string; icon: IconType };
 
 export const skillGroups: readonly {
-  id: "languages" | "frameworks" | "tooling";
+  id: "languages" | "frameworks" | "tooling" | "cloud";
   title: string;
   skills: readonly Skill[];
 }[] = [
@@ -264,6 +272,17 @@ export const skillGroups: readonly {
       { name: "Vercel", short: "Vercel", icon: SiVercel },
       { name: "Jira", short: "Jira", icon: SiJira },
       { name: "Claude", short: "Claude", icon: SiClaude },
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & infra",
+    skills: [
+      { name: "AWS", short: "AWS", icon: TbBrandAws },
+      { name: "Amazon EKS", short: "EKS", icon: SiKubernetes },
+      { name: "Amazon EC2", short: "EC2", icon: TbServer2 },
+      { name: "Google Cloud", short: "GCP", icon: SiGooglecloud },
+      { name: "Ansible", short: "Ansible", icon: SiAnsible },
     ],
   },
 ];
