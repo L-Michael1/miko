@@ -13,7 +13,7 @@ export default function Home() {
       <PageHead title={home.title} description={home.description} />
       <Headline
         lines={home.headline}
-        scramble={{ word: profile.first, to: profile.handle }}
+        swap={{ word: `${profile.first}.`, to: `${profile.handle}.` }}
       />
       <SocialPills />
       <Lead segments={home.lead} />

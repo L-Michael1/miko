@@ -1,15 +1,15 @@
 import { cssVars } from "~/lib/style";
-import Scramble from "./Scramble";
+import NameSwap from "./NameSwap";
 import styles from "./Headline.module.css";
 
 const LINE_DELAYS = [120, 230, 320];
 
 type Props = {
   lines: readonly string[];
-  scramble?: { word: string; to: string };
+  swap?: { word: string; to: string };
 };
 
-export default function Headline({ lines, scramble }: Props) {
+export default function Headline({ lines, swap }: Props) {
   return (
     <div className={styles.wrap}>
       <h1 className={styles.headline} aria-label={lines.join(" ")}>
@@ -20,7 +20,7 @@ export default function Headline({ lines, scramble }: Props) {
               data-intro="rise"
               style={cssVars({ "--d": `${LINE_DELAYS[i] ?? 0}ms` })}
             >
-              {renderLine(line, scramble)}
+              {renderLine(line, swap)}
             </span>
           </span>
         ))}
@@ -29,14 +29,14 @@ export default function Headline({ lines, scramble }: Props) {
   );
 }
 
-function renderLine(line: string, scramble: Props["scramble"]) {
-  const at = scramble ? line.indexOf(scramble.word) : -1;
-  if (!scramble || at < 0) return line;
+function renderLine(line: string, swap: Props["swap"]) {
+  const at = swap ? line.indexOf(swap.word) : -1;
+  if (!swap || at < 0) return line;
   return (
     <>
       {line.slice(0, at)}
-      <Scramble from={scramble.word} to={scramble.to} />
-      {line.slice(at + scramble.word.length)}
+      <NameSwap from={swap.word} to={swap.to} />
+      {line.slice(at + swap.word.length)}
     </>
   );
 }

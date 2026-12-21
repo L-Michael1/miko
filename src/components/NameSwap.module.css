@@ -1,0 +1,55 @@
+/* A word entering takes 220 ms, a word leaving 160 ms. A transition runs on
+   the destination rule's duration, so each word's --dur is set by the state
+   it is heading into. */
+.swap {
+  display: inline-grid;
+  justify-items: start;
+  cursor: default;
+}
+
+.from,
+.to {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    filter var(--dur) var(--ease-out);
+}
+
+.from {
+  --dur: 220ms;
+}
+
+.to {
+  --dur: 160ms;
+  opacity: 0;
+  transform: translateY(35%);
+  filter: blur(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swap:hover .from {
+    --dur: 160ms;
+    opacity: 0;
+    transform: translateY(-35%);
+    filter: blur(3px);
+  }
+
+  .swap:hover .to {
+    --dur: 220ms;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Reduced motion keeps the crossfade and leaves both words in place. */
+@media (prefers-reduced-motion: reduce) {
+  .swap .from,
+  .swap .to,
+  .swap:hover .from,
+  .swap:hover .to {
+    transform: none;
+    filter: none;
+  }
+}
