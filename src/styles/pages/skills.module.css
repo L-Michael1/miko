@@ -1,0 +1,19 @@
+.kicker {
+  margin: 0;
+}
+
+/* Clear the floating nav where the column's top padding shrinks. */
+@media (max-width: 480px) {
+  .kicker {
+    margin-top: 20px;
+  }
+}
+
+/* The page's main block: one entrance, after the headline. */
+.groups {
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
