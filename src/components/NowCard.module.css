@@ -28,3 +28,10 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* On phones the address needs the full row, so the button takes its own. */
+@media (max-width: 480px) {
+  .action > a {
+    flex: 1 1 100%;
+  }
+}
