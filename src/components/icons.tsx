@@ -37,6 +37,15 @@ export const icons = {
   reading: monoline(
     <path d="M8 4.2C6.6 3.2 4.6 2.8 2 3v9.5c2.6-.2 4.6.2 6 1.2 1.4-1 3.4-1.4 6-1.2V3c-2.6-.2-4.6.2-6 1.2ZM8 4.2v9.5" />,
   ),
+  sun: monoline(
+    <>
+      <circle cx="8" cy="8" r="2.8" />
+      <path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+    </>,
+  ),
+  moon: monoline(
+    <path d="M13.5 9.7A5.8 5.8 0 0 1 6.3 2.5a5.8 5.8 0 1 0 7.2 7.2Z" />,
+  ),
 } satisfies Record<string, (p: IconProps) => JSX.Element>;
 
 export type IconName = keyof typeof icons;

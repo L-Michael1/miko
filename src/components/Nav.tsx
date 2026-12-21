@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { navLinks } from "~/content";
 import { cssVars } from "~/lib/style";
+import GradeToggle from "./GradeToggle";
 import Logo from "./Logo";
 import styles from "./Nav.module.css";
 
@@ -39,6 +40,7 @@ export default function Nav() {
             </Link>
           ))}
         </div>
+        <GradeToggle />
       </nav>
     </header>
   );
