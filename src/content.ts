@@ -1,11 +1,8 @@
 import type { IconType } from "react-icons";
-import { AiOutlineHtml5 } from "react-icons/ai";
 import {
   BiGitBranch,
-  BiLogoCss3,
   BiLogoDocker,
   BiLogoGithub,
-  BiLogoGitlab,
   BiLogoGoLang,
   BiLogoGraphql,
   BiLogoJava,
@@ -30,9 +27,7 @@ import {
   SiKubernetes,
   SiPrisma,
   SiSupabase,
-  SiTrpc,
   SiVercel,
-  SiVitest,
 } from "react-icons/si";
 import {
   TbBrandAws,
@@ -309,8 +304,6 @@ export const skillGroups: readonly {
       { name: "C", short: "C", icon: SiCplusplus },
       { name: "Java", short: "Java", icon: BiLogoJava },
       { name: "SQL", short: "SQL", icon: BsFiletypeSql },
-      { name: "HTML", short: "HTML", icon: AiOutlineHtml5 },
-      { name: "CSS", short: "CSS", icon: BiLogoCss3 },
     ],
   },
   {
@@ -325,8 +318,6 @@ export const skillGroups: readonly {
       { name: "Node.js", short: "Node.js", icon: BiLogoNodejs },
       { name: "Express.js", short: "Express", icon: SiExpress },
       { name: "Prisma", short: "Prisma", icon: SiPrisma },
-      { name: "tRPC", short: "tRPC", icon: SiTrpc },
-      { name: "Vitest", short: "Vitest", icon: SiVitest },
     ],
   },
   {
@@ -337,7 +328,6 @@ export const skillGroups: readonly {
       { name: "Docker", short: "Docker", icon: BiLogoDocker },
       { name: "GitHub Actions", short: "Actions", icon: BiLogoGithub },
       { name: "CircleCI", short: "CircleCI", icon: SiCircleci },
-      { name: "GitLab", short: "GitLab", icon: BiLogoGitlab },
       { name: "Grafana", short: "Grafana", icon: SiGrafana },
       { name: "Vercel", short: "Vercel", icon: SiVercel },
       { name: "Jira", short: "Jira", icon: SiJira },
