@@ -115,7 +115,7 @@ export const home = {
   ] satisfies readonly Segment[],
   now: {
     tag: "Now building",
-    caption: "PRpals, in development",
+    caption: "PRpals, in review and beta testing",
     note: ["track", "plan", "lift", "PR"],
     label: "What I’m into",
     status: "Cloud engineer at Sun Life",
@@ -209,7 +209,8 @@ export const projectsPage = {
     "Michael Lam’s side projects, school projects and PRpals, the big one.",
   label: "Projects",
   headline: ["Side projects,", "school projects", "and one big one."],
-  featuredTag: "WIP",
+  featuredTag: "Beta",
+  featuredStatus: "In review · beta testing",
   featuredCaption: "prpalsapp.com",
   featuredAction: "Visit prpalsapp.com",
   moreLabel: "More projects",

@@ -6,6 +6,7 @@ import MagnetButton from "~/components/MagnetButton";
 import PageHead from "~/components/PageHead";
 import RowList from "~/components/RowList";
 import Scene from "~/components/Scene";
+import Status from "~/components/Status";
 import {
   featuredLogoSize,
   featuredProject,
@@ -45,6 +46,9 @@ export default function Projects() {
             {featuredProject.title}
           </h2>
           <p className={styles.text}>{featuredProject.description}</p>
+          <Status className={styles.status}>
+            {projectsPage.featuredStatus}
+          </Status>
           <MagnetButton href={featuredProject.href}>
             {projectsPage.featuredAction}
             <icons.arrowUpRight className={styles.arrow} />

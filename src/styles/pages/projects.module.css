@@ -24,10 +24,14 @@
 }
 
 .text {
-  margin: 6px 0 20px;
+  margin: 6px 0 16px;
   font-size: 17px;
   line-height: 1.65;
   color: var(--text-muted);
+}
+
+.status {
+  margin-bottom: 18px;
 }
 
 .arrow {
