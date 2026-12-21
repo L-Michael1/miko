@@ -1,5 +1,7 @@
 .shell {
   position: relative;
+  /* Stops the nav's top margin collapsing through, so the wash starts at 0. */
+  display: flow-root;
   min-height: 100vh;
 }
 
