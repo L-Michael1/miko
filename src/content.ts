@@ -137,6 +137,15 @@ export const interests: readonly {
   { name: "Reading", detail: "Not stopping soon", icon: "reading" },
 ];
 
+export const experiencePage = {
+  title: "miko / experience",
+  description:
+    "Where Michael Lam has worked: cloud engineering at Sun Life, deployment at Brock Solutions and backend work at Tulip.",
+  label: "Experience",
+  headline: ["From backend", "to deployment", "to the cloud."],
+  listLabel: "Roles",
+} as const;
+
 export type YearMonth = { year: number; month?: number };
 
 export type Role = {
