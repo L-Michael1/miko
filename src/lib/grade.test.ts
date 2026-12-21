@@ -13,7 +13,7 @@ type Visit = {
 function runGradeScript({
   hour,
   stored,
-  hostname = "miko.vercel.app",
+  hostname = "heymiko.vercel.app",
   search = "",
 }: Visit) {
   const attributes = new Map<string, string>();
