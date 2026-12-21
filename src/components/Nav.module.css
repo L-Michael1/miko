@@ -38,25 +38,34 @@
 
 .links {
   position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  display: flex;
 }
 
 .indicator {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% / var(--n));
-  border-radius: 999px;
+  inset: 0;
   background: var(--surface-hover);
-  transform: translateX(calc(var(--i) * 100%));
+  clip-path: inset(0 var(--r) 0 var(--l) round 999px);
+  opacity: 0;
+  transition: background-color var(--dur-grade) ease;
+}
+
+.links[data-ready] .indicator {
+  opacity: 1;
+}
+
+.links[data-animate] .indicator {
   transition:
-    transform 250ms var(--ease-in-out),
+    clip-path 250ms var(--ease-in-out),
     background-color var(--dur-grade) ease;
 }
 
-.indicator[data-hidden] {
+.links .indicator[data-hidden] {
   opacity: 0;
+}
+
+.links:not([data-ready]) .link[aria-current="page"] {
+  background: var(--surface-hover);
 }
 
 .link {
@@ -104,5 +113,24 @@
 
   .logo {
     width: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .bar {
+    margin-inline: 12px;
+  }
+
+  .link {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+
+  .home {
+    padding: 0 6px 0 8px;
+  }
+
+  .logo {
+    width: 24px;
   }
 }

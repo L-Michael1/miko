@@ -61,9 +61,10 @@ export const profile = {
 
 export const navLinks: readonly {
   label: string;
-  href: "/" | "/projects" | "/skills";
+  href: "/" | "/experience" | "/projects" | "/skills";
 }[] = [
   { label: "About", href: "/" },
+  { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
 ];
