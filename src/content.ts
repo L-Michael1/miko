@@ -123,7 +123,7 @@ export const home = {
     caption: "PRpals, in development",
     note: ["track", "plan", "lift", "PR"],
     label: "What I’m into",
-    status: "Open to entry-level SWE roles",
+    status: "Cloud engineer at Sun Life",
     copy: "Copy",
     copied: "Copied. Talk soon.",
     copyFailed: "Couldn’t copy. Select the address instead.",
