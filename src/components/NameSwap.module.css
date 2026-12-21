@@ -43,7 +43,6 @@
   }
 }
 
-/* Reduced motion keeps the crossfade and leaves both words in place. */
 @media (prefers-reduced-motion: reduce) {
   .swap .from,
   .swap .to,
