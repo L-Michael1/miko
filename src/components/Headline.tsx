@@ -33,10 +33,11 @@ function renderLine(line: string, swap: Props["swap"]) {
   const at = swap ? line.indexOf(swap.word) : -1;
   if (!swap || at < 0) return line;
   return (
-    <>
-      {line.slice(0, at)}
-      <NameSwap from={swap.word} to={swap.to} />
-      {line.slice(at + swap.word.length)}
-    </>
+    <NameSwap
+      before={line.slice(0, at)}
+      from={swap.word}
+      to={swap.to}
+      after={line.slice(at + swap.word.length)}
+    />
   );
 }
