@@ -102,6 +102,7 @@ export const icons = {
       <circle cx="12.9" cy="7.2" r="1.2" />
     </>,
   ),
+  arrowUpRight: monoline(<path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />),
   sun: monoline(
     <>
       <circle cx="8" cy="8" r="2.8" />

@@ -1,51 +1,71 @@
-import React from "react";
-import Layout from "~/components/Layout";
-import ProjectCard from "~/components/ProjectCard";
-import { projects } from "~/global/constants";
-import Up from "~/motions/Up";
+import Card from "~/components/Card";
+import Headline from "~/components/Headline";
+import { icons } from "~/components/icons";
+import Label from "~/components/Label";
+import MagnetButton from "~/components/MagnetButton";
+import PageHead from "~/components/PageHead";
+import RowList from "~/components/RowList";
+import Scene from "~/components/Scene";
+import {
+  featuredLogoSize,
+  featuredProject,
+  projects,
+  projectsPage,
+} from "~/content";
+import styles from "~/styles/pages/projects.module.css";
 
-const Projects = () => {
+export default function Projects() {
   return (
-    <Layout description="projects">
-      <Up className="mb-12">
-        <h1 className="text-center text-3xl font-bold">Projects</h1>
-      </Up>
+    <>
+      <PageHead
+        title={projectsPage.title}
+        description={projectsPage.description}
+      />
+      <Label className={styles.kicker} data-intro="fade">
+        {projectsPage.label}
+      </Label>
+      <Headline lines={projectsPage.headline} />
 
-      <Up delay={0.1} className="mb-12">
-        <h4 className="mb-2 text-center font-bold text-zinc-600 dark:text-zinc-400">
-          Current Focus - WIP
-        </h4>
+      <div className={styles.main} data-intro="card">
+        <Card
+          labelledBy="featured-title"
+          media={
+            <Scene
+              object={{
+                src: featuredProject.logoSrc,
+                alt: `${featuredProject.title} logo`,
+                ...featuredLogoSize,
+              }}
+              tag={projectsPage.featuredTag}
+              caption={projectsPage.featuredCaption}
+            />
+          }
+        >
+          <h2 id="featured-title" className={styles.title}>
+            {featuredProject.title}
+          </h2>
+          <p className={styles.text}>{featuredProject.description}</p>
+          <MagnetButton href={featuredProject.href}>
+            {projectsPage.featuredAction}
+            <icons.arrowUpRight className={styles.arrow} />
+          </MagnetButton>
+        </Card>
 
-        <div className="flex justify-center">
-          <ProjectCard
-            link="https://prpalsapp.com/"
-            title="PRpals"
-            description="An all-in-one mobile workout app for tracking and planning"
-            logoSrc="/prpals.png"
+        <section className={styles.more} aria-labelledby="more-title">
+          <Label as="h2" id="more-title">
+            {projectsPage.moreLabel}
+          </Label>
+          <RowList
+            rows={projects.map((project) => ({
+              key: project.slug,
+              icon: project.icon,
+              name: project.title,
+              detail: project.description,
+              href: project.href,
+            }))}
           />
-        </div>
-      </Up>
-
-      <Up delay={0.2}>
-        <h4 className="mb-2 text-center font-bold text-zinc-600 dark:text-zinc-400">
-          More Projects
-        </h4>
-        <div className="grid grid-cols-1 flex-wrap gap-3 rounded-md p-4 md:grid-cols-2">
-          {projects.map((project, projectIdx) => {
-            return (
-              <ProjectCard
-                key={projectIdx}
-                title={project.title}
-                link={project.link}
-                description={project.description}
-                logoSrc={project?.logoSrc}
-              />
-            );
-          })}
-        </div>
-      </Up>
-    </Layout>
+        </section>
+      </div>
+    </>
   );
-};
-
-export default Projects;
+}
