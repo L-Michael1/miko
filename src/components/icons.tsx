@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from "react";
+import { LOGO_PATH } from "./Logo";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -52,6 +53,54 @@ export const icons = {
   ),
   reading: monoline(
     <path d="M8 4.2C6.6 3.2 4.6 2.8 2 3v9.5c2.6-.2 4.6.2 6 1.2 1.4-1 3.4-1.4 6-1.2V3c-2.6-.2-4.6.2-6 1.2ZM8 4.2v9.5" />,
+  ),
+  priceDrop: monoline(
+    <>
+      <path d="M1.8 2.2h4.6l5 5-4.2 4.2-5-5Z" />
+      <circle cx="4.3" cy="4.7" r=".8" />
+      <path d="M12.8 9.4v4.9M10.9 12.4l1.9 1.9 1.9-1.9" />
+    </>,
+  ),
+  terminal: monoline(
+    <>
+      <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+      <path d="m4.5 6.3 2.2 2-2.2 2M8.4 10.6h3" />
+    </>,
+  ),
+  miko: function MikoIcon(props: IconProps) {
+    return (
+      <svg
+        viewBox="0 -8 56 56"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={4.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        {...props}
+      >
+        <path d={LOGO_PATH} />
+        <circle cx="48" cy="32" r="3.8" fill="var(--ember)" stroke="none" />
+      </svg>
+    );
+  },
+  calendarCheck: monoline(
+    <>
+      <rect x="2" y="3" width="12" height="11" rx="2" />
+      <path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4M6 10.2l1.5 1.5 2.8-3" />
+    </>,
+  ),
+  chatEyes: monoline(
+    <path d="M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5ZM6 5.8v1.6M10 5.8v1.6" />,
+  ),
+  paw: monoline(
+    <>
+      <path d="M8 8.6c-2 0-3.8 2.2-3.8 3.6 0 1.2 1 1.6 1.9 1.6.8 0 1.2-.4 1.9-.4s1.1.4 1.9.4c.9 0 1.9-.4 1.9-1.6 0-1.4-1.8-3.6-3.8-3.6Z" />
+      <circle cx="3.1" cy="7.2" r="1.2" />
+      <circle cx="6" cy="4.1" r="1.3" />
+      <circle cx="10" cy="4.1" r="1.3" />
+      <circle cx="12.9" cy="7.2" r="1.2" />
+    </>,
   ),
   sun: monoline(
     <>

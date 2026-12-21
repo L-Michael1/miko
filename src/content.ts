@@ -167,42 +167,49 @@ export const projects: readonly {
   title: string;
   description: string;
   href: string;
+  icon: IconName;
 }[] = [
   {
     slug: "droprr",
     title: "droprr",
     description: "Amazon price tracker that tells you when prices drop",
     href: "https://github.com/L-Michael1/droprr",
+    icon: "priceDrop",
   },
   {
     slug: "clinote",
     title: "clinote",
     description: "TUI notes manager to read, edit and add notes in style",
     href: "https://github.com/L-Michael1/clinote",
+    icon: "terminal",
   },
   {
     slug: "miko",
     title: "miko",
     description: "This site",
     href: "https://github.com/L-Michael1/miko",
+    icon: "miko",
   },
   {
     slug: "courseclub",
     title: "CourseClub",
     description: "University of Guelph course scheduler",
     href: "https://github.com/L-Michael1/CourseClub",
+    icon: "calendarCheck",
   },
   {
     slug: "m-bot",
     title: "m-bot",
     description: "A fun little Discord bot",
     href: "https://github.com/L-Michael1/m-bot",
+    icon: "chatEyes",
   },
   {
     slug: "dogedex",
     title: "Dogedex",
     description: "Detect dog breeds by uploading an image",
     href: "https://github.com/L-Michael1/Dogedex",
+    icon: "paw",
   },
 ];
 
