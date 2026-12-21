@@ -92,14 +92,14 @@ export const home = {
     "Michael Lam, a software developer from Guelph building PRpals, a mobile workout app.",
   headline: ["Hey, I’m Michael.", "I build software", "that helps people."],
   lead: [
-    { kind: "text", text: "I’m a software developer from " },
+    { kind: "text", text: "I’m a Computer Science grad from " },
     { kind: "accent", text: "Guelph" },
     {
       kind: "text",
-      text: " and a recent Computer Science grad. I love ",
+      text: ". I started out writing backend code at Tulip, moved into deployment engineering at Brock Solutions, and now I’m a ",
     },
-    { kind: "accent", text: "full-stack" },
-    { kind: "text", text: " work, and lately I’ve been building " },
+    { kind: "accent", text: "cloud" },
+    { kind: "text", text: " engineer at Sun Life. On the side, I’m building " },
     {
       kind: "chip",
       label: "PRpals",
