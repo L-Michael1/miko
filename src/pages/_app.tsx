@@ -6,11 +6,8 @@ import NextNProgress from "nextjs-progressbar";
 
 import { api } from "~/utils/api";
 
-import { Inter } from "next/font/google";
+import { fontVariables } from "~/styles/fonts";
 import "~/styles/globals.css";
-
-// Variable font
-const inter = Inter({ subsets: ["latin"] });
 
 const MyApp: AppType<{ session: Session | null }> = ({
   Component,
@@ -23,9 +20,9 @@ const MyApp: AppType<{ session: Session | null }> = ({
           color={"#a1a1aa"}
           options={{ showSpinner: false, easing: "ease" }}
         />
-        <main className={inter.className}>
+        <div className={fontVariables}>
           <Component {...pageProps} />
-        </main>
+        </div>
       </ThemeProvider>
     </SessionProvider>
   );

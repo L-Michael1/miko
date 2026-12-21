@@ -190,6 +190,12 @@ svg {
   display: block;
 }
 
+/* The wrapper in _app that carries the next/font variables. */
+.font-root {
+  --font-mono: var(--font-geist-mono);
+  font-family: var(--font-sans);
+}
+
 ::selection {
   background: var(--ember);
   color: var(--bg);
