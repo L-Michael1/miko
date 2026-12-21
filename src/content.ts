@@ -17,6 +17,7 @@ import {
 import { BsFiletypeSql } from "react-icons/bs";
 import {
   SiCircleci,
+  SiClaude,
   SiCplusplus,
   SiExpo,
   SiExpress,
@@ -262,6 +263,7 @@ export const skillGroups: readonly {
       { name: "Grafana", short: "Grafana", icon: SiGrafana },
       { name: "Vercel", short: "Vercel", icon: SiVercel },
       { name: "Jira", short: "Jira", icon: SiJira },
+      { name: "Claude", short: "Claude", icon: SiClaude },
     ],
   },
 ];
