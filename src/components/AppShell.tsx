@@ -3,10 +3,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { license, profile } from "~/content";
 import { cssVars } from "~/lib/style";
 import styles from "./AppShell.module.css";
+import Nav from "./Nav";
 
 /**
  * Rendered once in _app so the chrome persists across routes: the wall wash,
- * then the page column and the footer. The intro plays on the first load only;
+ * the floating nav, then the page column and the footer. The intro plays on the first load only;
  * a client-side navigation instead fades the new page up as one block.
  */
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -25,6 +26,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
       <div className={styles.wash} data-intro="lights" aria-hidden="true" />
+      <Nav />
       <main className={styles.page}>
         <div
           key={pathname}
