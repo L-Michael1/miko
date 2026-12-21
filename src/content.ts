@@ -172,14 +172,14 @@ export const projects: readonly {
   {
     slug: "droprr",
     title: "droprr",
-    description: "Amazon price tracker that tells you when prices drop",
+    description: "Amazon price-drop alerts",
     href: "https://github.com/L-Michael1/droprr",
     icon: "priceDrop",
   },
   {
     slug: "clinote",
     title: "clinote",
-    description: "TUI notes manager to read, edit and add notes in style",
+    description: "TUI notes manager",
     href: "https://github.com/L-Michael1/clinote",
     icon: "terminal",
   },
@@ -193,7 +193,7 @@ export const projects: readonly {
   {
     slug: "courseclub",
     title: "CourseClub",
-    description: "University of Guelph course scheduler",
+    description: "Guelph course scheduler",
     href: "https://github.com/L-Michael1/CourseClub",
     icon: "calendarCheck",
   },
@@ -207,7 +207,7 @@ export const projects: readonly {
   {
     slug: "dogedex",
     title: "Dogedex",
-    description: "Detect dog breeds by uploading an image",
+    description: "Dog breeds from a photo",
     href: "https://github.com/L-Michael1/Dogedex",
     icon: "paw",
   },
