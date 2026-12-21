@@ -1,5 +1,5 @@
 .wrap {
-  --headline-size: min(72px, calc((min(100vw, 720px) - 32px) / 9.2));
+  --headline-size: min(60px, calc((min(100vw, 720px) - 32px) / 10.4));
   width: 100%;
 }
 
