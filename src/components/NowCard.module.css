@@ -1,0 +1,30 @@
+.rows {
+  margin-bottom: 18px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Live dot: means "current". It doesn't pulse. */
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: var(--live-glow);
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

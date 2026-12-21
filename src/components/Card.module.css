@@ -1,0 +1,15 @@
+/* Media on top, then the body. No shadow and no border: depth comes from the
+   wash, the grain and the surface step. */
+.card {
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: left;
+  transition: background-color var(--dur-grade) ease;
+}
+
+.body {
+  padding: 22px 22px 20px;
+}

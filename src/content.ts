@@ -159,6 +159,9 @@ export const featuredProject: {
   logoSrc: "/prpals-logo.png",
 };
 
+/** Intrinsic size of featuredProject.logoSrc. */
+export const featuredLogoSize = { width: 512, height: 529 } as const;
+
 export const projects: readonly {
   slug: string;
   title: string;
