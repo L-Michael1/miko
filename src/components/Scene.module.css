@@ -1,0 +1,139 @@
+/* A 16:9 "video still" drawn in CSS: the studio at night, a golden-hour
+   window by day. Both layers stay mounted and cross-fade on a grade change. */
+.scene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 0;
+}
+
+.layer,
+.lens {
+  position: absolute;
+  inset: 0;
+}
+
+.night {
+  background: radial-gradient(
+      34% 46% at 50% 0%,
+      rgb(255 170 96 / 0.95),
+      rgb(255 154 82 / 0) 100%
+    ),
+    radial-gradient(
+      70% 70% at 50% 0%,
+      rgb(205 58 88 / 0.85),
+      rgb(194 59 85 / 0) 100%
+    ),
+    radial-gradient(
+      60% 70% at 0% 100%,
+      rgb(64 48 170 / 0.75),
+      rgb(58 45 145 / 0) 100%
+    ),
+    #120d14;
+}
+
+.day {
+  opacity: 0;
+  background: radial-gradient(
+      45% 62% at 68% 0%,
+      rgb(255 232 190 / 1),
+      rgb(255 214 160 / 0) 100%
+    ),
+    radial-gradient(
+      95% 95% at 55% 0%,
+      rgb(240 156 104 / 0.72),
+      rgb(240 156 104 / 0) 100%
+    ),
+    radial-gradient(
+      70% 80% at 0% 100%,
+      rgb(104 128 128 / 0.42),
+      rgb(104 128 128 / 0) 100%
+    ),
+    #e2c39d;
+  transition: opacity var(--dur-grade) ease;
+}
+
+:global(:root[data-theme="day"]) .day {
+  opacity: 1;
+}
+
+/* Lens vignette over the picture, under the overlays. */
+.lens {
+  background: radial-gradient(
+    90% 80% at 50% 45%,
+    transparent 55%,
+    var(--scene-vignette) 100%
+  );
+}
+
+/* The lit object. The wrapper carries the scroll parallax (transform), the
+   image the intro settle (scale), so the two never fight. */
+.object {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 22%;
+  translate: -50% -50%;
+}
+
+.objectImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 2px rgb(240 255 160 / 0.7))
+    drop-shadow(0 0 14px rgb(218 245 41 / 0.45))
+    drop-shadow(0 0 40px rgb(255 120 70 / 0.35));
+}
+
+.tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 1;
+  padding: 3px 7px;
+  background: var(--tag);
+  color: var(--tag-text);
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13px;
+}
+
+.note {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  font: 600 22px/1.05 var(--font-hand);
+  color: var(--note);
+  text-align: right;
+  text-shadow: var(--note-glow);
+}
+
+.note span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .note {
+    font-size: 18px;
+  }
+}
